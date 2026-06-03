@@ -1,6 +1,6 @@
 class NaveDeCarga {
 
-	var velocidad = 0
+	var property velocidad = 0
 	var property carga = 0
 
 	method sobrecargada() = carga > 100000
@@ -15,7 +15,7 @@ class NaveDeCarga {
 
 class NaveDePasajeros {
 
-	var velocidad = 0
+	var property velocidad = 0
 	var property alarma = false
 	const cantidadDePasajeros = 0
 
