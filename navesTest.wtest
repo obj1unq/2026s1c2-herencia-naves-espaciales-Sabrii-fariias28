@@ -26,6 +26,13 @@ describe "Nave de carga" {
 		assert.equals(0, naveVacia.carga())
 	}
 
+	//Propulsar
+	  test "description" {
+	   naveVacia.propulsar()
+
+	   assert.equals(20000, naveVacia.velocidad())
+     }
+
 }
 
 describe "Nave de pasajeros" {
@@ -52,6 +59,12 @@ describe "Nave de pasajeros" {
 	test "recibir amenaza" {
 		naveSinPasajeros.recibirAmenaza()
 		assert.that(naveSinPasajeros.alarma())
+	}
+
+	test "encontrar enemigo" {
+	  naveConPasajeros.encontrarEnemigo()
+	  assert.equals(20000, naveSinPasajeros.velocidad())
+	  assert.that(naveSinPasajeros.alerta())
 	}
 
 }
@@ -83,5 +96,20 @@ describe "Nave de combate" {
 		naveEnAtaque.recibirAmenaza()
 		assert.equals("Enemigo encontrado", naveEnAtaque.ultimoMensaje())
 	}
+
+	//Revisar y falta el test de preparar para viajar en ataque
+	test "preparar para viajar en reposo" {
+	  naveEnReposo.prepararParaViajar()
+	  assert.equals(150000, naveEnReposo.velocidad())
+	  assert.equals("Volviendo a la base", naveEnReposo.ultimoMensaje())
+	}
 }
 
+describe "Nave de residuos" {
+	const nave = new NaveDeResiduos(carga = 5000, velocidad = 10000)
+  test "Recibir amenaza" {
+	nave.recibirAmenaza()
+	assert.equals(0,nave.velocidad())
+	assert.equals(5000, nave.carga())
+  }
+}
